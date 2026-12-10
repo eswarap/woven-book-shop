@@ -1,0 +1,12 @@
+name: Parent workflow
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  catalog-service:
+    uses: ./catalog-service/.github/workflows/commit-stage.yml
+
+  config-service:
+    uses: ./config-service/.github/workflows/commit-stage.yml
