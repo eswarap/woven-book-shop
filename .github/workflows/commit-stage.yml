@@ -8,12 +8,8 @@ jobs:
       uses: ./.github/workflows/catalog-service.yml
       with:
         project: catalog-service
-        IMAGE_NAME: eswarap/catalog-service
-        VERSION: latest
     config-service:
       uses: ./.github/workflows/config-service.yml
       with:
         project: config-service
-        IMAGE_NAME: eswarap/config-service
-        VERSION: latest
   
