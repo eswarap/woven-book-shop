@@ -4,8 +4,14 @@ on:
   push:
 
 jobs:
-  catalog-service:
-    uses: ./.github/workflows/catalog-service.yml
-
-  orders:
-    uses: ./.github/workflows/config-service.yml
+    catalog-service:
+      uses: ./.github/workflows/catalog-service.yml
+      with:
+        IMAGE_NAME: eswarap/catalog-service
+        VERSION: latest
+    config-service:
+      uses: ./.github/workflows/config-service.yml
+      with:
+        IMAGE_NAME: eswarap/config-service
+        VERSION: latest
+  
