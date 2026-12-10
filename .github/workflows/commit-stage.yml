@@ -5,6 +5,15 @@ on:
     branches: [main]
 
 jobs:
-  call-module:
-    uses: ./catalog-service/.github/workflows/commit-stage.yml
-    uses: ./config-service/.github/workflows/commit-stage.yml
+  build:
+    name: Build and Test ${{ matrix.project }}
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [catalog-service, config-service]
+    uses: ./.github/workflows/commit-stage.yml
+    with:
+      project: ${{ matrix.project }}
