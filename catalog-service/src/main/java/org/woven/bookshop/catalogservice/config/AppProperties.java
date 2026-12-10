@@ -11,5 +11,5 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 @ConfigurationProperties("woven")
 public class AppProperties {
     private String greeting;
-
+        
 }
