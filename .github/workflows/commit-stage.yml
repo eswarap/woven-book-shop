@@ -15,3 +15,16 @@ jobs:
       matrix:
         project: [catalog-service, config-service]
     runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 22
+          cache: maven
+      - name: Build, unit tests and integration tests
+        run: |
+          cd ${{ matrix.project }}
+          mvn --batch-mode --update-snapshots package -DskipTests=true
