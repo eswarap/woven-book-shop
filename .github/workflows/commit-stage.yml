@@ -5,7 +5,7 @@ on:
 
 jobs:
   catalog-service:
-    uses: ./.github/workflows/catalog.yml
+    uses: ./.github/workflows/catalog-service.yml
 
   orders:
-    uses: ./.github/workflows/orders.yml
+    uses: ./.github/workflows/config-service.yml
