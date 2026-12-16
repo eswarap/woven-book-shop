@@ -1,0 +1,13 @@
+server:
+  port: 8082
+  shutdown:
+    graceful
+  netty:
+    connection-timeout: 30s
+    idle-timeout: 30s
+    
+spring:
+  application:
+    name: order-service
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
